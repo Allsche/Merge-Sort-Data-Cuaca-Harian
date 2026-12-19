@@ -11,6 +11,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/zdog@1/dist/zdog.dist.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
 :root {
   --bg: #eef7ff;
@@ -209,7 +210,6 @@ main {
   min-width: 0;
 }
 
-/* 1. Eyebrow Editorial tanpa pil kapsul */
 .hero-eyebrow {
   display: flex;
   align-items: center;
@@ -231,7 +231,6 @@ main {
   transform-origin: left center;
 }
 
-/* 2. Masked Reveal & Tipografi Kontras */
 .reveal-mask {
   overflow: hidden;
 }
@@ -271,7 +270,6 @@ h1 {
   font-weight: 500;
 }
 
-/* 3. Kinetic Divide & Merge Micro-Bar */
 .divide-merge-widget {
   display: inline-flex;
   align-items: flex-end;
@@ -299,7 +297,6 @@ h1 {
   background-color: var(--rain);
 }
 
-/* 4. Integrasi Objek Cuaca 3D & Kontrol Kanan */
 .hero-visual {
   position: relative;
   z-index: 2;
@@ -426,7 +423,7 @@ h1 {
   stroke-linejoin: round;
 }
 
-/* Keseimbangan Kartu Statistik */
+/* Statistik */
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -535,6 +532,7 @@ h1 {
 
 .card-title {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
@@ -583,13 +581,13 @@ h1 {
   position: relative;
   border: 2px dashed var(--line-strong);
   border-radius: var(--radius-card);
-  padding: 18px 16px;
+  padding: 16px;
   background-color: var(--surface-alt);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 10px;
+  gap: 8px;
   cursor: pointer;
   transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
@@ -601,9 +599,9 @@ h1 {
 }
 
 .dropzone-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
   background: var(--surface);
   border: 2px solid var(--line);
   color: var(--acc);
@@ -614,13 +612,13 @@ h1 {
 }
 
 .dropzone-title {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--ink);
 }
 
 .dropzone-sub {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--mut);
 }
@@ -634,7 +632,52 @@ h1 {
   gap: 10px;
 }
 
-/* Buttons & Selects */
+/* Input Size & Preset Controls */
+.size-panel {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 2px dashed var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.size-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.preset-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.preset-btn {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface-alt);
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: all 0.14s var(--ease);
+}
+
+.preset-btn:hover,
+.preset-btn.is-active {
+  background: var(--acc);
+  color: var(--on);
+  border-color: var(--acc);
+  transform: translateY(-1px);
+}
+
+/* Buttons, Inputs & Selects */
 .btn {
   font-family: var(--font-ui);
   font-size: 13.5px;
@@ -649,6 +692,13 @@ h1 {
   justify-content: center;
   gap: 8px;
   transition: background-color 0.15s var(--ease), border-color 0.15s var(--ease), transform 0.12s var(--ease), box-shadow 0.12s var(--ease);
+}
+
+.btn-sm {
+  height: 34px;
+  padding: 0 12px;
+  font-size: 12.5px;
+  border-radius: 10px;
 }
 
 .btn-primary {
@@ -685,11 +735,42 @@ h1 {
   box-shadow: 0 1px 0 rgba(15, 31, 51, 0.12);
 }
 
-.control-row {
+.btn-danger {
+  background-color: var(--surface);
+  color: var(--err);
+  border-color: rgba(220, 38, 38, 0.35);
+  box-shadow: var(--shadow-btn-sec);
+}
+
+.btn-danger:hover {
+  background-color: var(--err-soft);
+  border-color: var(--err);
+  transform: translateY(-1px);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+  transform: none !important;
+}
+
+.control-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 520px) {
+  .control-grid { grid-template-columns: 1fr; }
+}
+
+.control-actions {
+  margin-top: 14px;
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  align-items: flex-end;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
 
 .field {
@@ -697,18 +778,19 @@ h1 {
   flex-direction: column;
   gap: 6px;
   flex: 1;
-  min-width: 148px;
+  min-width: 132px;
 }
 
 .field label {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--mut);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 
-select {
+select,
+input[type="number"] {
   font-family: var(--font-ui);
   font-size: 13.5px;
   font-weight: 600;
@@ -718,11 +800,20 @@ select {
   background-color: var(--surface-alt);
   border: 2px solid var(--line-strong);
   border-radius: var(--radius-ctrl);
-  cursor: pointer;
   transition: border-color 0.15s var(--ease);
 }
 
-select:hover {
+input[type="number"] {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+select {
+  cursor: pointer;
+}
+
+select:hover,
+input[type="number"]:hover {
   border-color: var(--acc);
 }
 
@@ -760,6 +851,10 @@ select:hover {
   gap: 16px;
 }
 
+.bench-grid.single {
+  grid-template-columns: 1fr;
+}
+
 @media (max-width: 680px) {
   .bench-grid { grid-template-columns: 1fr; }
 }
@@ -769,6 +864,10 @@ select:hover {
   border: 2px solid var(--line);
   border-radius: var(--radius-card);
   padding: 18px;
+}
+
+.bench-box.is-highlight {
+  border-color: var(--acc);
 }
 
 .bench-head {
@@ -864,6 +963,69 @@ select:hover {
   font-variant-numeric: tabular-nums;
 }
 
+/* Analisis Kompleksitas & Chart */
+.analysis-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.chart-box {
+  position: relative;
+  width: 100%;
+  height: 290px;
+  background-color: var(--surface-alt);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 14px 16px;
+  margin-bottom: 18px;
+}
+
+.history-scroll {
+  overflow: auto;
+  max-height: 310px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-card);
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+}
+
+.history-scroll::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+.history-scroll::-webkit-scrollbar-track {
+  background: var(--scroll-track);
+  border-radius: 999px;
+}
+
+.history-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--scroll-thumb);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.history-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scroll-thumb-hover);
+}
+
+.mono-cell {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.empty-row {
+  text-align: center !important;
+  color: var(--mut);
+  font-size: 13px;
+  padding: 24px 16px !important;
+}
+
 /* Table, Custom Scrollbar & Sticky Backdrop Blur Header */
 .table-wrap {
   padding: 0;
@@ -927,7 +1089,7 @@ table {
 
 th, td {
   text-align: left;
-  padding: 11px 18px;
+  padding: 11px 16px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -952,12 +1114,13 @@ th {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   color: var(--mut);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   border-bottom: 2px solid var(--line);
   z-index: 2;
+  white-space: nowrap;
 }
 
 tbody tr {
@@ -1119,12 +1282,31 @@ tbody tr:last-child td {
         <span class="dropzone-sub">Mendukung format BMKG &amp; Kaggle (.csv)</span>
       </label>
 
-      <div class="dropzone-actions">
-        <button class="btn btn-secondary" id="contoh" type="button">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-          <span>Pakai data contoh (365 hari)</span>
-        </button>
-        <span class="info-pill" id="info"></span>
+      <div class="size-panel">
+        <div class="size-row">
+          <div class="field" style="max-width:160px;">
+            <label for="inputSize">Input Size (n)</label>
+            <input type="number" id="inputSize" min="1" max="10000" value="365">
+          </div>
+          <div class="field">
+            <label>Preset Cepat</label>
+            <div class="preset-group" id="presetGroup">
+              <button class="preset-btn" type="button" data-n="10">10</button>
+              <button class="preset-btn" type="button" data-n="100">100</button>
+              <button class="preset-btn" type="button" data-n="1000">1.000</button>
+              <button class="preset-btn" type="button" data-n="5000">5.000</button>
+              <button class="preset-btn" type="button" data-n="10000">10.000</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dropzone-actions" style="margin-top:2px;">
+          <button class="btn btn-secondary" id="contoh" type="button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>Generate Data Contoh</span>
+          </button>
+          <span class="info-pill" id="info"></span>
+        </div>
       </div>
     </section>
 
@@ -1132,7 +1314,7 @@ tbody tr:last-child td {
       <div class="card-title">
         <span class="card-title-left"><span class="step-num">2</span> Pengaturan pengurutan</span>
       </div>
-      <div class="control-row">
+      <div class="control-grid">
         <div class="field">
           <label for="key">Berdasarkan</label>
           <select id="key">
@@ -1147,13 +1329,31 @@ tbody tr:last-child td {
             <option value="-1">Besar ke kecil</option>
           </select>
         </div>
+        <div class="field">
+          <label for="algoMode">Mode Algoritma</label>
+          <select id="algoMode">
+            <option value="both" selected>Bandingkan Keduanya</option>
+            <option value="td">Rekursif (Top-Down)</option>
+            <option value="bu">Iteratif (Bottom-Up)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="scenario">Skenario Data Awal</label>
+          <select id="scenario">
+            <option value="average" selected>Acak (Average Case)</option>
+            <option value="best">Sudah Terurut (Best Case)</option>
+            <option value="worst">Terurut Terbalik (Worst Case)</option>
+          </select>
+        </div>
+      </div>
+      <div class="control-actions">
+        <span class="meta-note" style="margin-top:0;">
+          CSV BMKG (Tanggal, Tavg, RR) &amp; Kaggle (Date, Temperature)
+        </span>
         <button class="btn btn-primary" id="run" type="button">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 16 4 4 4-4M7 20V4M21 8l-4-4-4 4M17 4v16"/></svg>
           <span>Urutkan</span>
         </button>
-      </div>
-      <div class="meta-note">
-        Format CSV BMKG (Tanggal, Tavg, RR) dan Kaggle (Formatted Date, Temperature)
       </div>
     </section>
   </div>
@@ -1168,6 +1368,49 @@ tbody tr:last-child td {
       </span>
     </div>
     <div id="hasil"></div>
+  </section>
+
+  <!-- FITUR 3 & 4: Analisis Kompleksitas, Grafik Chart.js & Tabel Perbandingan -->
+  <section class="card card-section" id="analysisCard">
+    <div class="card-title">
+      <span class="card-title-left">
+        <span class="weather-chip" aria-hidden="true" style="width:30px;height:30px;border-radius:10px;">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        </span>
+        Analisis Kompleksitas &amp; Perbandingan Running Time
+      </span>
+      <div class="analysis-toolbar">
+        <button class="btn btn-primary btn-sm" id="autoScaleBtn" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span>Jalankan Uji Skala Otomatis (n = 10 s/d 10.000)</span>
+        </button>
+        <button class="btn btn-danger btn-sm" id="resetHistoryBtn" type="button">Reset Tabel</button>
+      </div>
+    </div>
+
+    <div class="chart-box">
+      <canvas id="runtimeChart" aria-label="Grafik perbandingan running time Iteratif vs Rekursif"></canvas>
+    </div>
+
+    <div class="history-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Ukuran Input (n)</th>
+            <th>Skenario Data</th>
+            <th>Parameter</th>
+            <th>Running Time Iteratif (ms)</th>
+            <th>Running Time Rekursif (ms)</th>
+            <th>Jumlah Perbandingan</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody">
+          <tr>
+            <td colspan="6" class="empty-row">Belum ada riwayat pengujian. Tekan <b>Urutkan</b> atau <b>Jalankan Uji Skala Otomatis</b>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <section class="card card-section table-wrap" id="tableCard">
@@ -1196,23 +1439,31 @@ tbody tr:last-child td {
 
 <script>
 let data = [];
+let rawCsvData = null;
+let rawCsvName = '';
+let benchmarkHistory = [];
+let runtimeChart = null;
 const $ = id => document.getElementById(id);
 
 const MOON_PATH = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
 const SUN_PATH = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>';
 
+function getIsDark() {
+  const root = document.documentElement;
+  return root.dataset.theme === 'dark' ||
+    (!root.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+}
+
 function syncThemeLabel(isDark) {
   $('themeIcon').innerHTML = isDark ? SUN_PATH : MOON_PATH;
   $('themeText').textContent = isDark ? 'Terang' : 'Gelap';
+  updateChartTheme();
 }
 
 /* Toggle tema gelap/terang */
 $('themeToggle').onclick = () => {
-  const root = document.documentElement;
-  const isDark = root.dataset.theme === 'dark' ||
-    (!root.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
-  const nextIsDark = !isDark;
-  root.dataset.theme = nextIsDark ? 'dark' : 'light';
+  const nextIsDark = !getIsDark();
+  document.documentElement.dataset.theme = nextIsDark ? 'dark' : 'light';
   syncThemeLabel(nextIsDark);
 };
 
@@ -1393,12 +1644,60 @@ if (dropzone) {
   dropzone.addEventListener('drop', async e => {
     const f = e.dataTransfer?.files?.[0];
     if (!f) return;
-    try { muat(bacaCSV(await f.text()), f.name); }
-    catch (err) { muat([], String(err), true); }
+    try {
+      const parsed = bacaCSV(await f.text());
+      rawCsvData = parsed;
+      rawCsvName = f.name;
+      applyDatasetSize(false);
+    } catch (err) {
+      rawCsvData = null;
+      muat([], String(err), true);
+    }
   });
 }
 
-/* Warna solid dinamis berdasarkan nilai suhu (sejuk -> hangat -> panas ekstrem) */
+/* Generator Data Sintetis & Kontrol Input Size (n) */
+function getClampedN() {
+  let n = parseInt($('inputSize').value, 10);
+  if (isNaN(n) || n < 1) n = 1;
+  if (n > 10000) n = 10000;
+  $('inputSize').value = n;
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.classList.toggle('is-active', Number(btn.dataset.n) === n);
+  });
+  return n;
+}
+
+function generateSynthetic(n) {
+  return Array.from({ length: n }, (_, i) => ({
+    tgl: new Date(Date.UTC(2025, 0, 1 + i)).toISOString().slice(0, 10),
+    suhu: 24 + Math.random() * 6,
+    hujan: Math.random() < 0.45 ? 0 : Math.random() * 80
+  }));
+}
+
+function applyDatasetSize(forceSynthetic = false) {
+  const n = getClampedN();
+  if (!forceSynthetic && rawCsvData && rawCsvData.length) {
+    const sliced = rawCsvData.slice(0, n);
+    muat(sliced, `${rawCsvName} (dipakai ${sliced.length.toLocaleString('id-ID')} dari ${rawCsvData.length.toLocaleString('id-ID')} hari)`);
+  } else {
+    rawCsvData = null;
+    rawCsvName = '';
+    muat(generateSynthetic(n), `data contoh acak (n = ${n.toLocaleString('id-ID')})`);
+  }
+}
+
+document.querySelectorAll('.preset-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $('inputSize').value = btn.dataset.n;
+    applyDatasetSize(false);
+  });
+});
+
+$('inputSize').addEventListener('change', () => applyDatasetSize(false));
+
+/* Warna solid dinamis berdasarkan nilai suhu */
 function getTempColor(temp) {
   if (temp < 25.5) return '#0ea5e9';
   if (temp < 27.5) return '#f59e0b';
@@ -1408,6 +1707,7 @@ function getTempColor(temp) {
 
 /* Animasi angka berhitung naik (GSAP) */
 function tweenNumber(el, target, decimals = 0, suffix = '') {
+  if (!el) return;
   if (!window.gsap) {
     el.textContent = decimals > 0 ? target.toFixed(decimals) + suffix : Math.round(target).toLocaleString('id-ID') + suffix;
     return;
@@ -1415,7 +1715,7 @@ function tweenNumber(el, target, decimals = 0, suffix = '') {
   const obj = { val: 0 };
   gsap.to(obj, {
     val: target,
-    duration: 0.75,
+    duration: 0.65,
     ease: 'power2.out',
     onUpdate: () => {
       el.textContent = decimals > 0
@@ -1454,16 +1754,43 @@ function bottomUp(a, tmp, cmp, stat) {
       merge(a, tmp, l, l + w, Math.min(l + 2 * w, n), cmp, stat);
 }
 
-/* Waktu = rata-rata 20 kali jalan agar lebih stabil */
+/* Waktu = rata-rata adaptif agar ukuran n kecil tidak terbaca 0.000 ms */
 function ukur(sumber, cmp, fn) {
+  const n = sumber.length;
+  const ulang = n <= 100 ? 150 : n <= 1000 ? 40 : n <= 3000 ? 15 : 8;
   let a, stat, total = 0;
-  for (let u = 0; u < 20; u++) {
-    a = sumber.slice(); stat = { banding: 0 };
-    const tmp = new Array(a.length), t = performance.now();
+  for (let u = 0; u < ulang; u++) {
+    a = sumber.slice();
+    stat = { banding: 0 };
+    const tmp = new Array(a.length);
+    const t = performance.now();
     fn(a, tmp, cmp, stat);
     total += performance.now() - t;
   }
-  return { a, banding: stat.banding, ms: total / 20 };
+  return { a, banding: stat.banding, ms: total / ulang };
+}
+
+/* Siapkan kondisi awal dataset (Best / Average / Worst Case) */
+function siapkanSkenario(sumber, key, arah, scenario) {
+  const arr = sumber.slice();
+  if (scenario === 'best') {
+    arr.sort((x, y) => (x[key] - y[key]) * arah);
+  } else if (scenario === 'worst') {
+    arr.sort((x, y) => (y[key] - x[key]) * arah);
+  } else {
+    // Fisher-Yates shuffle untuk Average Case yang konsisten
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+  }
+  return arr;
+}
+
+function getScenarioLabel(sc) {
+  if (sc === 'best') return 'Best Case';
+  if (sc === 'worst') return 'Worst Case';
+  return 'Average Case';
 }
 
 function updateStats(rows) {
@@ -1524,69 +1851,292 @@ function tampil(rows) {
   }
 }
 
+/* --- FITUR 3 & 4: Chart.js & Tabel Riwayat Running Time --- */
+function initOrUpdateChart() {
+  const ctx = $('runtimeChart')?.getContext('2d');
+  if (!ctx || !window.Chart) return;
+
+  const isDark = getIsDark();
+  const textColor = isDark ? '#b9cde3' : '#38516d';
+  const gridColor = isDark ? 'rgba(148, 191, 235, 0.14)' : 'rgba(14, 116, 174, 0.12)';
+  const iterColor = isDark ? '#38bdf8' : '#0284c7';
+  const recColor = isDark ? '#fbbf24' : '#f59e0b';
+
+  const sortedHist = benchmarkHistory.slice().sort((a, b) => a.n - b.n);
+  const labels = sortedHist.map(r => r.n.toLocaleString('id-ID'));
+  const iterData = sortedHist.map(r => r.buMs);
+  const recData = sortedHist.map(r => r.tdMs);
+
+  if (runtimeChart) {
+    runtimeChart.data.labels = labels;
+    runtimeChart.data.datasets[0].data = iterData;
+    runtimeChart.data.datasets[1].data = recData;
+    runtimeChart.data.datasets[0].borderColor = iterColor;
+    runtimeChart.data.datasets[0].backgroundColor = iterColor;
+    runtimeChart.data.datasets[1].borderColor = recColor;
+    runtimeChart.data.datasets[1].backgroundColor = recColor;
+    runtimeChart.options.plugins.legend.labels.color = textColor;
+    runtimeChart.options.scales.x.ticks.color = textColor;
+    runtimeChart.options.scales.y.ticks.color = textColor;
+    runtimeChart.options.scales.x.title.color = textColor;
+    runtimeChart.options.scales.y.title.color = textColor;
+    runtimeChart.options.scales.x.grid.color = gridColor;
+    runtimeChart.options.scales.y.grid.color = gridColor;
+    runtimeChart.update();
+    return;
+  }
+
+  runtimeChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [
+        {
+          label: 'Iteratif (Bottom-Up)',
+          data: iterData,
+          borderColor: iterColor,
+          backgroundColor: iterColor,
+          borderWidth: 3,
+          pointRadius: 4.5,
+          pointHoverRadius: 7,
+          tension: 0.25,
+          spanGaps: true
+        },
+        {
+          label: 'Rekursif (Top-Down)',
+          data: recData,
+          borderColor: recColor,
+          backgroundColor: recColor,
+          borderWidth: 3,
+          pointRadius: 4.5,
+          pointHoverRadius: 7,
+          tension: 0.25,
+          spanGaps: true
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: {
+          position: 'top',
+          labels: {
+            color: textColor,
+            font: { family: "'Plus Jakarta Sans', sans-serif", weight: '700', size: 12 }
+          }
+        },
+        tooltip: {
+          titleFont: { family: "'JetBrains Mono', monospace" },
+          bodyFont: { family: "'JetBrains Mono', monospace" },
+          callbacks: {
+            title: items => `Ukuran Input n = ${items[0]?.label ?? ''}`,
+            label: item => `${item.dataset.label}: ${item.raw !== null ? Number(item.raw).toFixed(4) + ' ms' : '-'}`
+          }
+        }
+      },
+      scales: {
+        x: {
+          title: {
+            display: true,
+            text: 'Ukuran Input (n)',
+            color: textColor,
+            font: { family: "'Plus Jakarta Sans', sans-serif", weight: '700', size: 12 }
+          },
+          ticks: {
+            color: textColor,
+            font: { family: "'JetBrains Mono', monospace", size: 11 }
+          },
+          grid: { color: gridColor }
+        },
+        y: {
+          beginAtZero: true,
+          title: {
+            display: true,
+            text: 'Running Time (ms)',
+            color: textColor,
+            font: { family: "'Plus Jakarta Sans', sans-serif", weight: '700', size: 12 }
+          },
+          ticks: {
+            color: textColor,
+            font: { family: "'JetBrains Mono', monospace", size: 11 }
+          },
+          grid: { color: gridColor }
+        }
+      }
+    }
+  });
+}
+
+function updateChartTheme() {
+  if (runtimeChart) initOrUpdateChart();
+}
+
+function renderHistoryTable() {
+  const tbody = $('historyBody');
+  if (!benchmarkHistory.length) {
+    tbody.innerHTML = `<tr><td colspan="6" class="empty-row">Belum ada riwayat pengujian. Tekan <b>Urutkan</b> atau <b>Jalankan Uji Skala Otomatis</b>.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = benchmarkHistory.map(r => `
+    <tr>
+      <td class="mono-cell">${r.n.toLocaleString('id-ID')}</td>
+      <td><span class="tag ${r.scenario === 'best' ? 'ok' : r.scenario === 'worst' ? 'warn' : 'neutral'}">${getScenarioLabel(r.scenario)}</span></td>
+      <td>${r.paramLabel}</td>
+      <td class="mono-cell">${r.buMs !== null ? r.buMs.toFixed(4) + ' ms' : '-'}</td>
+      <td class="mono-cell">${r.tdMs !== null ? r.tdMs.toFixed(4) + ' ms' : '-'}</td>
+      <td class="mono-cell">${r.banding.toLocaleString('id-ID')}</td>
+    </tr>
+  `).join('');
+}
+
+function addBenchmarkRecord(rec) {
+  benchmarkHistory.push(rec);
+  renderHistoryTable();
+  initOrUpdateChart();
+}
+
+$('resetHistoryBtn').onclick = () => {
+  benchmarkHistory = [];
+  renderHistoryTable();
+  initOrUpdateChart();
+};
+
+$('autoScaleBtn').onclick = async () => {
+  const btn = $('autoScaleBtn');
+  const key = $('key').value;
+  const arah = +$('arah').value;
+  const scenario = $('scenario').value;
+  const paramLabel = key === 'suhu' ? 'Suhu (°C)' : 'Curah Hujan (mm)';
+  const scales = [10, 50, 100, 500, 1000, 2500, 5000, 10000];
+  const cmp = (x, y) => (x[key] - y[key]) * arah;
+
+  btn.disabled = true;
+  const origHtml = btn.innerHTML;
+  btn.innerHTML = '<span>Menguji skala...</span>';
+  benchmarkHistory = [];
+  renderHistoryTable();
+
+  for (const n of scales) {
+    const base = generateSynthetic(n);
+    const sumber = siapkanSkenario(base, key, arah, scenario);
+    const td = ukur(sumber, cmp, (a, t, c, s) => topDown(a, t, 0, a.length, c, s));
+    const bu = ukur(sumber, cmp, bottomUp);
+    addBenchmarkRecord({
+      n,
+      scenario,
+      paramLabel,
+      buMs: bu.ms,
+      tdMs: td.ms,
+      banding: Math.max(td.banding, bu.banding)
+    });
+    await new Promise(res => setTimeout(res, 16));
+  }
+
+  btn.disabled = false;
+  btn.innerHTML = origHtml;
+  playDivideMergeAnimation();
+};
+
 $('run').onclick = () => {
-  const key = $('key').value, arah = +$('arah').value;
+  const key = $('key').value;
+  const arah = +$('arah').value;
+  const algoMode = $('algoMode').value;
+  const scenario = $('scenario').value;
+  const paramLabel = key === 'suhu' ? 'Suhu (°C)' : 'Curah Hujan (mm)';
+
   syncWeatherMode();
   playDivideMergeAnimation();
-  const sumber = data.filter(d => d[key] !== null);
+
+  const valid = data.filter(d => d[key] !== null);
   $('hasilCard').style.display = 'block';
-  if (!sumber.length) {
+  if (!valid.length) {
     $('hasil').innerHTML = `<span class="info-pill error">Data untuk kolom ini tidak ada; pilih kolom lain atau unggah CSV lain</span>`;
     tampil([]);
     return;
   }
-  const cmp = (x, y) => (x[key] - y[key]) * arah;
-  const td = ukur(sumber, cmp, (a, t, c, s) => topDown(a, t, 0, a.length, c, s));
-  const bu = ukur(sumber, cmp, bottomUp);
-  const sama = td.a.every((d, i) => d === bu.a[i]);
-  const maxMs = Math.max(td.ms, bu.ms, 0.0001);
-  const tdPct = (td.ms / maxMs * 100).toFixed(1);
-  const buPct = (bu.ms / maxMs * 100).toFixed(1);
 
-  $('hasil').innerHTML = `
-    <div class="bench-grid">
-      <div class="bench-box">
+  const sumber = siapkanSkenario(valid, key, arah, scenario);
+  const cmp = (x, y) => (x[key] - y[key]) * arah;
+
+  let td = null, bu = null;
+  if (algoMode === 'both' || algoMode === 'td') {
+    td = ukur(sumber, cmp, (a, t, c, s) => topDown(a, t, 0, a.length, c, s));
+  }
+  if (algoMode === 'both' || algoMode === 'bu') {
+    bu = ukur(sumber, cmp, bottomUp);
+  }
+
+  const maxMs = Math.max(td?.ms ?? 0, bu?.ms ?? 0, 0.0001);
+  const tdPct = td ? Math.max(6, (td.ms / maxMs * 100)).toFixed(1) : 0;
+  const buPct = bu ? Math.max(6, (bu.ms / maxMs * 100)).toFixed(1) : 0;
+  const sama = (td && bu) ? td.a.every((d, i) => d === bu.a[i]) : true;
+
+  let boxesHtml = '';
+  if (td) {
+    boxesHtml += `
+      <div class="bench-box ${algoMode === 'td' ? 'is-highlight' : ''}">
         <div class="bench-head">
           <span>Top-down (rekursif)</span>
-          <span class="tag ${td.ms <= bu.ms ? '' : 'neutral'}">${td.ms <= bu.ms ? 'Lebih cepat' : 'Rekursif'}</span>
+          <span class="tag ${!bu || td.ms <= bu.ms ? '' : 'neutral'}">${!bu ? 'Mode Tunggal' : td.ms <= bu.ms ? 'Lebih cepat' : 'Rekursif'}</span>
         </div>
         <div class="metric-row"><span>Jumlah perbandingan</span><b id="td-banding">0</b></div>
-        <div class="metric-row"><span>Rata-rata waktu (20&times;)</span><b id="td-ms">0.000 ms</b></div>
+        <div class="metric-row"><span>Rata-rata waktu</span><b id="td-ms">0.0000 ms</b></div>
         <div class="bar-bg"><div class="bar-fill" id="bar-td"></div></div>
-      </div>
-      <div class="bench-box">
+      </div>`;
+  }
+  if (bu) {
+    boxesHtml += `
+      <div class="bench-box ${algoMode === 'bu' ? 'is-highlight' : ''}">
         <div class="bench-head">
           <span>Bottom-up (iteratif)</span>
-          <span class="tag ${bu.ms < td.ms ? '' : 'neutral'}">${bu.ms < td.ms ? 'Lebih cepat' : 'Iteratif'}</span>
+          <span class="tag ${!td || bu.ms < td.ms ? '' : 'neutral'}">${!td ? 'Mode Tunggal' : bu.ms < td.ms ? 'Lebih cepat' : 'Iteratif'}</span>
         </div>
         <div class="metric-row"><span>Jumlah perbandingan</span><b id="bu-banding">0</b></div>
-        <div class="metric-row"><span>Rata-rata waktu (20&times;)</span><b id="bu-ms">0.000 ms</b></div>
+        <div class="metric-row"><span>Rata-rata waktu</span><b id="bu-ms">0.0000 ms</b></div>
         <div class="bar-bg"><div class="bar-fill alt" id="bar-bu"></div></div>
-      </div>
-    </div>
+      </div>`;
+  }
+
+  $('hasil').innerHTML = `
+    <div class="bench-grid ${algoMode !== 'both' ? 'single' : ''}">${boxesHtml}</div>
     <div class="bench-foot">
-      <span>Dataset diproses: <b>n = ${sumber.length.toLocaleString('id-ID')}</b> baris</span>
-      <span class="tag ${sama ? 'ok' : 'warn'}">${sama ? 'Hasil identik' : 'Hasil berbeda'}</span>
+      <span>Dataset diproses: <b>n = ${sumber.length.toLocaleString('id-ID')}</b> baris &middot; Skenario: <b>${getScenarioLabel(scenario)}</b></span>
+      <span class="tag ${sama ? 'ok' : 'warn'}">${algoMode === 'both' ? (sama ? 'Hasil identik' : 'Hasil berbeda') : 'Selesai'}</span>
     </div>`;
 
-  tweenNumber($('td-banding'), td.banding, 0, '');
-  tweenNumber($('td-ms'), td.ms, 3, ' ms');
-  tweenNumber($('bu-banding'), bu.banding, 0, '');
-  tweenNumber($('bu-ms'), bu.ms, 3, ' ms');
+  if (td) {
+    tweenNumber($('td-banding'), td.banding, 0, '');
+    tweenNumber($('td-ms'), td.ms, 4, ' ms');
+  }
+  if (bu) {
+    tweenNumber($('bu-banding'), bu.banding, 0, '');
+    tweenNumber($('bu-ms'), bu.ms, 4, ' ms');
+  }
 
   if (window.gsap) {
     gsap.fromTo('#hasilCard',
       { opacity: 0, y: 18, scale: 0.985 },
       { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: 'back.out(1.4)', clearProps: 'transform' }
     );
-    gsap.to('#bar-td', { width: tdPct + '%', duration: 0.85, ease: 'back.out(1.25)' });
-    gsap.to('#bar-bu', { width: buPct + '%', duration: 0.85, delay: 0.08, ease: 'back.out(1.25)' });
+    if (td) gsap.to('#bar-td', { width: tdPct + '%', duration: 0.85, ease: 'back.out(1.25)' });
+    if (bu) gsap.to('#bar-bu', { width: buPct + '%', duration: 0.85, delay: 0.08, ease: 'back.out(1.25)' });
   } else {
-    $('bar-td').style.width = tdPct + '%';
-    $('bar-bu').style.width = buPct + '%';
+    if (td) $('bar-td').style.width = tdPct + '%';
+    if (bu) $('bar-bu').style.width = buPct + '%';
   }
 
-  tampil(td.a);
+  addBenchmarkRecord({
+    n: sumber.length,
+    scenario,
+    paramLabel,
+    buMs: bu ? bu.ms : null,
+    tdMs: td ? td.ms : null,
+    banding: (td?.banding ?? bu?.banding ?? 0)
+  });
+
+  tampil((td ?? bu).a);
 };
 
 function pecah(baris, p) {
@@ -1614,7 +2164,7 @@ function bacaCSV(teks) {
     const x = Number(v.replace(',', '.'));
     return isNaN(x) || x === 8888 || x === 9999 ? null : x;   // kode kosong BMKG
   };
-  const hari = new Map();   // data per jam dirangkum menjadi per hari
+  const hari = new Map();
   for (const baris of L.slice(h + 1)) {
     const c = pecah(baris, p);
     if (!/\d{1,4}[-\/]\d{1,2}[-\/]\d{1,4}/.test(c[it] || '')) continue;
@@ -1643,15 +2193,18 @@ function muat(rows, asal, isErr = false) {
 
 $('file').onchange = async e => {
   const f = e.target.files[0]; if (!f) return;
-  try { muat(bacaCSV(await f.text()), f.name); }
-  catch (err) { muat([], String(err), true); }
+  try {
+    const parsed = bacaCSV(await f.text());
+    rawCsvData = parsed;
+    rawCsvName = f.name;
+    applyDatasetSize(false);
+  } catch (err) {
+    rawCsvData = null;
+    muat([], String(err), true);
+  }
 };
 
-$('contoh').onclick = () => muat(Array.from({ length: 365 }, (_, i) => ({
-  tgl: new Date(Date.UTC(2025, 0, 1 + i)).toISOString().slice(0, 10),
-  suhu: 24 + Math.random() * 6,
-  hujan: Math.random() < 0.45 ? 0 : Math.random() * 80
-})), 'data contoh acak (bukan data asli BMKG)');
+$('contoh').onclick = () => applyDatasetSize(true);
 
 /* --- Koreografi Motion Design (GSAP + ScrollTrigger) --- */
 if (window.gsap) {
@@ -1674,24 +2227,27 @@ if (window.gsap) {
   });
 
   if (window.ScrollTrigger) {
-    gsap.from('#tableCard', {
-      y: 28,
-      opacity: 0,
-      duration: 0.65,
-      ease: 'power2.out',
-      clearProps: 'transform',
-      scrollTrigger: {
-        trigger: '#tableCard',
-        start: 'top 88%',
-        once: true
-      }
+    ['#analysisCard', '#tableCard'].forEach(sel => {
+      gsap.from(sel, {
+        y: 28,
+        opacity: 0,
+        duration: 0.65,
+        ease: 'power2.out',
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: sel,
+          start: 'top 88%',
+          once: true
+        }
+      });
     });
   }
 }
 
-syncThemeLabel(window.matchMedia('(prefers-color-scheme: dark)').matches);
+syncThemeLabel(getIsDark());
 syncWeatherMode();
-$('contoh').click();
+initOrUpdateChart();
+applyDatasetSize(true);
 </script>
 </body>
 </html>
